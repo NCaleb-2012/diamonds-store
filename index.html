@@ -1,197 +1,526 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Diamonds Store · Diamantes Free Fire</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#ffffff">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Diamonds Store">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Sora:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#ffffff; --ink:#0b2540; --muted:#5b7088; --blue:#18a8f0; --line:#cfe8f8; --soft:#f1f9fe;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#07182b; --ink:#eaf6ff; --muted:#9db6cc; --blue:#4cc3ff; --line:#17395a; --soft:#0b2340;}
-}
-:root[data-theme="dark"]{--bg:#07182b; --ink:#eaf6ff; --muted:#9db6cc; --blue:#4cc3ff; --line:#17395a; --soft:#0b2340;}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
-main{max-width:560px;margin:0 auto;padding:0 20px 56px}
-.hero{text-align:center;padding:36px 0 28px}
-.mark{width:132px;height:132px;display:block;margin:0 auto 18px}
-h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:2.4rem;letter-spacing:.04em;margin:0}
-.hero p{color:var(--muted);margin:8px auto 0;max-width:34ch}
-h2{font-size:1rem;font-weight:600;margin:36px 0 4px}
-.sub{color:var(--muted);font-size:.9rem;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pack{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px 14px 14px;color:#eaf6ff;text-decoration:none;background:radial-gradient(130% 120% at 0% 0%,#15498a 0%,#0a2447 55%,#07182b 100%);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%);transition:transform .12s}
-.pack:active{transform:scale(.97)}
-.pack:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.pack .g{height:64px;display:flex;align-items:center;margin-bottom:6px}
-.pack .g svg{filter:drop-shadow(0 0 10px #4cc3ff)}
-.pack .g path:first-child{fill:rgba(76,195,255,.22)}
-.pack .amt{font-size:1.7rem;font-weight:600;line-height:1.1;color:#fff}
-.pack .un{font-size:.85rem;color:#9db6cc}
-.pack .pill{margin-top:10px;align-self:stretch;text-align:center;font-weight:600;font-size:1rem;color:#fff;padding:7px 10px;border-radius:10px;background:linear-gradient(#2f8cff,#1b5fe0);box-shadow:0 4px 14px rgba(47,140,255,.35)}
-.pack .pill small{font-weight:400;font-size:.75rem;opacity:.9}
-.steps{list-style:none;margin:12px 0 0;padding:0;counter-reset:s}
-.steps li{counter-increment:s;display:flex;gap:12px;padding:10px 0}
-.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border:1px solid var(--blue);border-radius:50%;display:grid;place-items:center;font-size:.8rem;color:var(--blue)}
-.help{margin-top:32px;padding:18px;background:var(--soft);border:1px solid var(--line);border-radius:6px;text-align:center}
-.help a{color:var(--blue);font-weight:600}
-.help a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.join{display:grid;gap:12px}
-.jn{display:flex;align-items:center;gap:14px;padding:16px;color:#eaf6ff;text-decoration:none;background:radial-gradient(130% 160% at 0% 0%,#15498a 0%,#0a2447 55%,#07182b 100%);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%);transition:transform .12s}
-.jn:active{transform:scale(.98)}
-.jn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.jn svg{flex:none;filter:drop-shadow(0 0 8px #4cc3ff)}
-.jn .tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.jn b{font-size:1rem;color:#fff}
-.jn small{font-size:.82rem;line-height:1.35;color:#9db6cc}
-.jn .go{flex:none;font-weight:600;font-size:.85rem;color:#fff;padding:9px 14px;border-radius:10px;background:linear-gradient(#2f8cff,#1b5fe0);box-shadow:0 4px 14px rgba(47,140,255,.35)}
-@media (prefers-reduced-motion:reduce){.jn{transition:none}}
-.cartel{display:flex;align-items:center;gap:16px;width:100%;margin-top:4px;padding:22px 18px;border:0;cursor:pointer;text-align:left;font-family:inherit;color:#eaf6ff;background:radial-gradient(130% 160% at 0% 0%,#1a5db0 0%,#0a2447 55%,#07182b 100%);box-shadow:inset 0 -4px 0 #2f8cff;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%);transition:transform .12s}
-.cartel:active{transform:scale(.98)}
-.cartel:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.cartel .ct{flex:1;display:flex;flex-direction:column;gap:2px}
-.cartel b{font-size:1.45rem;letter-spacing:.04em;color:#fff;line-height:1.1}
-.cartel small{font-size:.85rem;color:#9db6cc}
-.cartel svg{flex:none}
-.cartel .gm{filter:drop-shadow(0 0 12px #4cc3ff)}
-.cartel .chev{transition:transform .3s}
-.cartel[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.reveal{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
-.reveal>div{overflow:hidden;visibility:hidden;transition:visibility .35s}
-.reveal.open{grid-template-rows:1fr}
-.reveal.open>div{visibility:visible}
-.reveal .sub{margin-top:16px}
-@media (prefers-reduced-motion:reduce){.cartel,.cartel .chev,.reveal,.reveal>div{transition:none}}
-button.pack{border:0;font-family:inherit;text-align:left;cursor:pointer;width:100%}
-.sheet-bg{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,12,24,.6)}
-.sheet-bg[hidden]{display:none}
-.sheet{width:100%;max-width:560px;padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px));color:#eaf6ff;background:radial-gradient(130% 120% at 0% 0%,#15498a 0%,#0a2447 55%,#07182b 100%);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
-.sheet b{font-size:1.15rem;color:#fff;display:block}
-.sheet p{margin:4px 0 6px;color:#9db6cc;font-size:.9rem}
-.sheet a{display:block;text-align:center;margin-top:10px;padding:14px;border-radius:10px;background:linear-gradient(#2f8cff,#1b5fe0);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(47,140,255,.35)}
-.sheet a:focus-visible,.sheet .cancel:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.sheet .cancel{margin-top:12px;width:100%;background:none;border:0;color:#9db6cc;font:inherit;padding:10px;cursor:pointer}
-footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
-@media (prefers-reduced-motion:reduce){.pack{transition:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080F20">
+  <meta name="description" content="Diamonds Store: paquetes de diamantes y membresías para Free Fire. Elige tu recarga y realiza tu pedido por WhatsApp.">
+  <title>Diamonds Store | Recargas Free Fire</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Diamonds Store">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080f20;
+      --bg-2: #0b1730;
+      --surface: #101f3b;
+      --surface-2: #14294d;
+      --ink: #f5f8ff;
+      --muted: #9aaccb;
+      --muted-2: #7185a9;
+      --blue: #3978ff;
+      --blue-2: #6ca0ff;
+      --blue-dark: #1749c5;
+      --line: rgba(130, 166, 230, .17);
+      --glow: rgba(57, 120, 255, .25);
+      --success: #42d6a0;
+      --radius: 22px;
+      --shadow: 0 22px 60px rgba(0, 0, 0, .28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 22px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(43, 99, 225, .24), transparent 48%),
+        radial-gradient(circle at 100% 35%, rgba(31, 75, 166, .10), transparent 28%),
+        var(--bg);
+      font-family: Manrope, system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .container { width: min(100% - 36px, 760px); margin-inline: auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 18px 0;
+    }
+    .brand-mini { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-mini-mark {
+      display: grid; place-items: center; width: 38px; height: 38px;
+      border: 1px solid rgba(108,160,255,.45); border-radius: 12px;
+      color: #fff; font: 800 17px Outfit, sans-serif;
+      background: linear-gradient(145deg, #285fe0, #10295d);
+      box-shadow: 0 0 24px rgba(57,120,255,.2);
+    }
+    .brand-mini-name { font: 800 13px Outfit, sans-serif; letter-spacing: .12em; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px;
+      border: 1px solid var(--line); border-radius: 999px;
+      color: #b9c9e6; background: rgba(16,31,59,.65); font-size: 10px;
+      font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .status::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--success); box-shadow: 0 0 10px rgba(66,214,160,.7);
+    }
+    .hero { position: relative; text-align: center; padding: 48px 0 34px; }
+    .hero::before {
+      content: ""; position: absolute; z-index: -1; width: 240px; height: 240px;
+      top: 4px; left: 50%; transform: translateX(-50%);
+      border-radius: 50%; background: rgba(35,91,220,.12); filter: blur(55px);
+    }
+    .logo {
+      width: 94px; height: 94px; margin: 0 auto 21px; display: block;
+      filter: drop-shadow(0 10px 24px rgba(57,120,255,.2));
+    }
+    h1 {
+      margin: 0; font: 800 clamp(31px, 8vw, 48px)/1.08 Outfit, sans-serif;
+      letter-spacing: -.045em;
+    }
+    h1 span {
+      color: var(--blue-2);
+      text-shadow: 0 0 28px rgba(57,120,255,.22);
+    }
+    .hero-copy { max-width: 440px; margin: 14px auto 0; color: var(--muted); font-size: 14px; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 47px; padding: 0 19px; border-radius: 14px;
+      text-decoration: none; font-size: 12px; font-weight: 800;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .btn-primary {
+      color: #fff; background: linear-gradient(135deg, #4d88ff, #2459df);
+      box-shadow: 0 9px 26px rgba(42,98,231,.28), inset 0 1px rgba(255,255,255,.22);
+    }
+    .btn-secondary { color: #dce7ff; border: 1px solid var(--line); background: rgba(16,31,59,.72); }
+    .btn:active { transform: scale(.97); }
+    .section { margin-top: 40px; }
+    .offers-content { margin-top: 15px; }
+    .offers-content[hidden] { display: none; }
+    .offers-content.is-opening { animation: fadeUp .35s ease both; }
+    #offers-toggle { border: 0; cursor: pointer; font-family: inherit; }
+    #offers-toggle span { display: inline-block; transition: transform .25s; }
+    #offers-toggle[aria-expanded="true"] span { transform: rotate(45deg); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 15px; }
+    .eyebrow { margin: 0 0 5px; color: var(--blue-2); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 0; font: 700 23px/1.2 Outfit, sans-serif; letter-spacing: -.025em; }
+    .section-desc { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+    .section-tag { flex: none; color: #b9ccf2; font-size: 10px; font-weight: 700; }
+    .recharge-panel {
+      padding: 18px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(20,41,77,.94), rgba(11,23,48,.96));
+      box-shadow: var(--shadow);
+    }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .panel-title { display: flex; align-items: center; gap: 11px; }
+    .diamond-icon {
+      display: grid; place-items: center; width: 42px; height: 42px;
+      border-radius: 14px; color: #b9d0ff; background: rgba(57,120,255,.15);
+      border: 1px solid rgba(108,160,255,.25);
+    }
+    .panel-title b { display: block; font: 700 15px Outfit, sans-serif; }
+    .panel-title small { color: var(--muted); font-size: 10px; }
+    .toggle-hint { color: var(--blue-2); font-size: 10px; font-weight: 800; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; }
+    .pack {
+      position: relative; display: flex; min-width: 0; flex-direction: column; align-items: flex-start;
+      gap: 2px; padding: 15px 13px 13px; overflow: hidden;
+      color: var(--ink); text-align: left; cursor: pointer;
+      border: 1px solid rgba(132,166,230,.16); border-radius: 17px;
+      background: linear-gradient(155deg, rgba(25,48,87,.98), rgba(13,28,55,.98));
+      transition: transform .22s, border-color .22s, box-shadow .22s;
+    }
+    .pack::after {
+      content: ""; position: absolute; width: 90px; height: 90px; right: -42px; top: -46px;
+      border-radius: 50%; background: rgba(67,126,255,.13); filter: blur(12px);
+    }
+    .pack:hover { transform: translateY(-3px); border-color: rgba(108,160,255,.55); box-shadow: 0 12px 28px rgba(0,0,0,.2); }
+    .pack:active { transform: scale(.975); }
+    .pack:focus-visible, .jn:focus-visible, .btn:focus-visible, .cartel:focus-visible { outline: 3px solid var(--blue-2); outline-offset: 3px; }
+    .pack .g { display: flex; align-items: center; height: 43px; margin-bottom: 7px; }
+    .pack .g svg { filter: drop-shadow(0 0 9px rgba(89,151,255,.55)); }
+    .pack .g path:first-child { fill: rgba(108,160,255,.13); }
+    .pack .amt { font: 800 25px/1.05 Outfit, sans-serif; letter-spacing: -.04em; color: #fff; }
+    .pack .un { color: #9fb2d3; font-size: 10px; }
+    .pack .pill {
+      display: block; width: 100%; margin-top: 12px; padding: 9px 8px;
+      border: 1px solid rgba(140,178,255,.18); border-radius: 11px;
+      color: #fff; text-align: center; font: 800 13px Outfit, sans-serif;
+      background: linear-gradient(135deg, #326ff0, #204fc5);
+      box-shadow: 0 5px 14px rgba(35,88,213,.2);
+    }
+    .pack .pill small { color: #d8e4ff; font: 600 9px Manrope, sans-serif; }
+    .pack.featured {
+      border-color: rgba(108,160,255,.75);
+      background: linear-gradient(155deg, rgba(35,70,133,.98), rgba(14,31,64,.98));
+      box-shadow: inset 0 0 0 1px rgba(108,160,255,.12), 0 0 24px rgba(57,120,255,.12);
+    }
+    .featured-label {
+      position: absolute; top: 9px; right: 9px; z-index: 1;
+      padding: 4px 7px; border-radius: 999px; color: #eaf1ff;
+      background: rgba(89,139,255,.2); border: 1px solid rgba(142,179,255,.28);
+      font-size: 8px; font-weight: 800; letter-spacing: .05em;
+    }
+    .mh { margin: 23px 0 11px; font: 700 16px Outfit, sans-serif; }
+    .mlist { display: grid; gap: 10px; }
+    .mem {
+      display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px;
+      border: 1px solid var(--line); border-radius: 16px; cursor: pointer;
+      color: var(--ink); text-align: left; background: rgba(13,28,55,.9);
+      transition: transform .2s, border-color .2s;
+    }
+    .mem:hover { transform: translateY(-2px); border-color: rgba(108,160,255,.5); }
+    .mem:active { transform: scale(.985); }
+    .mem svg { flex: none; color: var(--blue-2); }
+    .mem .mt { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+    .mem b { font: 700 13px Outfit, sans-serif; }
+    .mem small { color: var(--muted); font-size: 10px; }
+    .mem .pill { flex: none; padding: 8px 11px; border-radius: 10px; color: #fff; background: #2459d7; font: 800 12px Outfit, sans-serif; }
+    .mem .pill small { color: #dce7ff; font-size: 9px; }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 9px; }
+    .trust-card {
+      min-width: 0; padding: 14px 10px; text-align: center;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: linear-gradient(145deg, rgba(18,37,70,.86), rgba(10,22,44,.9));
+    }
+    .trust-card svg { width: 25px; height: 25px; color: var(--blue-2); margin-bottom: 7px; }
+    .trust-card b { display: block; font: 700 11px Outfit, sans-serif; }
+    .trust-card small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; line-height: 1.45; }
+    .steps { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+    .steps li {
+      display: flex; align-items: center; gap: 12px; padding: 13px;
+      border: 1px solid var(--line); border-radius: 15px; background: rgba(14,29,56,.72);
+      color: #dce6f8; font-size: 11px;
+    }
+    .steps li::before {
+      counter-increment: step; content: counter(step); flex: none; display: grid; place-items: center;
+      width: 29px; height: 29px; border-radius: 10px; color: #fff; font: 800 12px Outfit, sans-serif;
+      background: linear-gradient(135deg, #4b86ff, #2454cb); box-shadow: 0 5px 14px rgba(37,88,215,.2);
+    }
+    .join { display: grid; gap: 10px; }
+    .jn {
+      display: flex; align-items: center; gap: 13px; padding: 15px;
+      border: 1px solid var(--line); border-radius: 17px; text-decoration: none;
+      background: linear-gradient(115deg, rgba(20,42,80,.95), rgba(12,26,52,.96));
+      transition: transform .2s, border-color .2s;
+    }
+    .jn:hover { transform: translateY(-2px); border-color: rgba(108,160,255,.5); }
+    .jn svg { flex: none; color: var(--blue-2); }
+    .jn .tx { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+    .jn b { font: 700 13px Outfit, sans-serif; }
+    .jn small { color: var(--muted); font-size: 10px; line-height: 1.4; }
+    .jn .go { flex: none; color: #dce7ff; font-size: 10px; font-weight: 800; }
+    .help {
+      margin-top: 34px; padding: 20px; text-align: center;
+      border: 1px solid rgba(108,160,255,.23); border-radius: 19px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(57,120,255,.18), transparent 70%), #101f3b;
+    }
+    .help b { display: block; font: 700 16px Outfit, sans-serif; }
+    .help p { margin: 5px 0 13px; color: var(--muted); font-size: 11px; }
+    .help a { color: #fff; text-decoration: none; }
+    footer { padding: 25px 0 34px; color: var(--muted-2); text-align: center; font-size: 9px; }
+    footer strong { display: block; margin-bottom: 5px; color: #a9bbdc; font: 800 11px Outfit, sans-serif; letter-spacing: .12em; }
+    .sheet-bg {
+      position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center;
+      padding: 14px; background: rgba(2,7,17,.76); backdrop-filter: blur(8px);
+    }
+    .sheet-bg[hidden] { display: none; }
+    .sheet {
+      width: 100%; max-width: 560px; padding: 23px 19px calc(18px + env(safe-area-inset-bottom,0px));
+      border: 1px solid rgba(128,165,235,.24); border-radius: 24px;
+      color: var(--ink); background: linear-gradient(145deg, #172f59, #0a1832);
+      box-shadow: 0 -12px 60px rgba(0,0,0,.35); animation: sheetUp .25s ease both;
+    }
+    .sheet b { display: block; font: 700 18px Outfit, sans-serif; }
+    .sheet p { margin: 5px 0 12px; color: var(--muted); font-size: 11px; }
+    .sheet a {
+      display: block; margin-top: 9px; padding: 13px; border: 1px solid rgba(145,180,255,.2);
+      border-radius: 12px; color: #fff; text-align: center; text-decoration: none;
+      background: linear-gradient(135deg, #3978ff, #214fc2); font-size: 12px; font-weight: 800;
+    }
+    .sheet .cancel {
+      display: block; width: 100%; margin-top: 8px; padding: 10px; border: 0;
+      color: var(--muted); background: transparent; font: 600 11px Manrope, sans-serif; cursor: pointer;
+    }
+    @keyframes sheetUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .hero, .section { animation: fadeUp .6s ease both; }
+    .section:nth-of-type(2) { animation-delay: .08s; }
+    @media (min-width: 600px) {
+      .container { width: min(100% - 52px, 760px); }
+      .hero { padding-top: 58px; }
+      .grid { gap: 14px; }
+      .pack { padding: 18px; }
+    }
+    @media (max-width: 370px) {
+      .container { width: min(100% - 26px, 760px); }
+      .grid { gap: 8px; }
+      .pack { padding: 12px 10px; }
+      .pack .amt { font-size: 22px; }
+      .trust-grid { gap: 6px; }
+      .trust-card { padding: 12px 6px; }
+      .trust-card b { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-<main>
-  <header class="hero">
-    <svg class="mark" viewBox="0 0 120 120" role="img" aria-label="Logo Diamonds Store: letras D y S con una estrella de cuatro puntas">
-      <circle cx="60" cy="60" r="57" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
-      <circle cx="60" cy="60" r="50" fill="none" stroke="var(--blue)" stroke-width=".8"/>
-      <text x="36" y="76" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="52" fill="none" stroke="var(--blue)" stroke-width="1.1">D</text>
-      <text x="85" y="76" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="52" fill="none" stroke="var(--blue)" stroke-width="1.1">S</text>
-      <path d="M60 36 L63.5 56.5 L84 60 L63.5 63.5 L60 84 L56.5 63.5 L36 60 L56.5 56.5 Z" transform="translate(0 -2) scale(.42) translate(83 85)" fill="var(--blue)"/>
-    </svg>
-    <h1>Diamonds Store</h1>
-    <p>Diamantes para Free Fire. Elige tu paquete y pídelo por WhatsApp.</p>
-  </header>
+  <main class="container">
+    <nav class="topbar" aria-label="Navegación principal">
+      <a class="brand-mini" href="#" aria-label="Diamonds Store, inicio">
+        <span class="brand-mini-mark">DS</span>
+        <span class="brand-mini-name">DIAMONDS STORE</span>
+      </a>
+      <span class="status">Atención por WhatsApp</span>
+    </nav>
 
-  <button class="cartel" id="cartel" type="button" aria-expanded="false" aria-controls="paquetes">
-    <svg class="gm" width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14 L14 6 H26 L32 14 L20 34 Z" fill="rgba(76,195,255,.22)" stroke="#4cc3ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 14 H32 M14 6 L17 14 L20 34 L23 14 L26 6" fill="none" stroke="#4cc3ff" stroke-width="1.1" stroke-linejoin="round"/></svg>
-    <span class="ct"><b>RECARGAR<br>FREE FIRE</b><small id="cartel-txt">Toca para ver los paquetes</small></span>
-    <svg class="chev" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4cc3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-  </button>
-  <div class="reveal" id="paquetes"><div>
-    <p class="sub">Toca el paquete que quieras y se abre WhatsApp con tu pedido listo. Precios en saldo móvil.</p>
-    <div class="grid" id="list"></div>
-  </div></div>
+    <header class="hero">
+      <svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Logo Diamonds Store">
+        <defs>
+          <linearGradient id="logoBlue" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8bb5ff"/><stop offset="1" stop-color="#2861e8"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="55" fill="#10254a" stroke="url(#logoBlue)" stroke-width="2"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#6ca0ff" stroke-opacity=".35"/>
+        <text x="37" y="76" text-anchor="middle" font-family="Outfit, sans-serif" font-size="48" font-weight="500" fill="none" stroke="#dce8ff" stroke-width="1.2">D</text>
+        <text x="83" y="76" text-anchor="middle" font-family="Outfit, sans-serif" font-size="48" font-weight="500" fill="none" stroke="#dce8ff" stroke-width="1.2">S</text>
+        <path d="M60 40 64 55 80 60 64 65 60 80 56 65 40 60 56 55Z" fill="#6ca0ff"/>
+      </svg>
+      <p class="eyebrow">Tu tienda de recargas</p>
+      <h1>DIAMONDS <span>STORE</span></h1>
+      <p class="hero-copy">Diamantes y membresías para Free Fire. Selecciona tu paquete y realiza tu pedido de forma sencilla por WhatsApp.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="offers-toggle" type="button" aria-expanded="false" aria-controls="offers-content">Ver ofertas <span aria-hidden="true">✦</span></button>
+        <a class="btn btn-secondary" href="#comunidad">Nuestra comunidad</a>
+      </div>
+    </header>
 
-  <h2>Únete a la comunidad</h2>
-  <p class="sub">Entra al grupo o al canal de WhatsApp.</p>
-  <div class="join">
-    <a class="jn" id="grupo" target="_blank" rel="noopener" href="#">
-      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#4cc3ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="15" r="5"/><path d="M6 32c0-6 4-9 10-9s10 3 10 9"/><circle cx="28" cy="17" r="4"/><path d="M28 24c5 0 8 3 8 8"/></svg>
-      <span class="tx"><b>Grupo de WhatsApp</b><small>Conversa con otros jugadores de la comunidad.</small></span>
-      <span class="go">Unirme</span>
-    </a>
-    <a class="jn" id="canal" target="_blank" rel="noopener" href="#">
-      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#4cc3ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17v8h6l12 7V10l-12 7z"/><path d="M29 15q4 5 0 10"/><path d="M33 11q7 9 0 18"/></svg>
-      <span class="tx"><b>Canal de WhatsApp</b><small>Recibe avisos de ofertas y novedades.</small></span>
-      <span class="go">Unirme</span>
-    </a>
+    <section class="section" id="recargas">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Catálogo</p>
+          <h2>Recarga de diamantes</h2>
+          <p class="section-desc">Elige la cantidad que deseas recibir.</p>
+        </div>
+        <span class="section-tag">FREE FIRE</span>
+      </div>
+      <div class="offers-content" id="offers-content" hidden>
+      <div class="recharge-panel">
+        <div class="panel-top">
+          <div class="panel-title">
+            <span class="diamond-icon" aria-hidden="true">
+              <svg width="23" height="23" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 14 14 6h12l6 8-12 20L8 14Z"/><path d="M8 14h24M14 6l3 8 3 20 3-20 3-8"/></svg>
+            </span>
+            <span><b>Paquetes disponibles</b><small>Precios en saldo móvil</small></span>
+          </div>
+          <span class="toggle-hint">Toca para pedir</span>
+        </div>
+        <div class="grid" id="list"></div>
+        <h3 class="mh">Membresías</h3>
+        <div class="mlist" id="mems"></div>
+      </div>
+    </div>
+    </section>
+
+    <section class="section" aria-labelledby="trust-title">
+      <p class="eyebrow">Compra sencilla</p>
+      <h2 id="trust-title">Una experiencia clara</h2>
+      <p class="section-desc" style="margin-bottom:14px">Toda la información de tu pedido, directamente con nuestro equipo.</p>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <b>Pedido directo</b><small>Habla con un vendedor por WhatsApp.</small>
+        </div>
+        <div class="trust-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.1-4.7A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h8M8 14h5"/></svg>
+          <b>Atención personal</b><small>Resuelve tus dudas antes de pedir.</small>
+        </div>
+        <div class="trust-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v13H4zM8 7V4h8v3M4 11h16"/><path d="m9 15 2 2 4-4"/></svg>
+          <b>Pedido organizado</b><small>Envía tu ID y los datos del paquete.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="comunidad">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Conéctate</p>
+          <h2>Únete a la comunidad</h2>
+          <p class="section-desc">Entra al grupo o sigue nuestro canal de WhatsApp.</p>
+        </div>
+      </div>
+      <div class="join">
+        <a class="jn" id="grupo" target="_blank" rel="noopener" href="#">
+          <svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="15" r="5"/><path d="M6 32c0-6 4-9 10-9s10 3 10 9"/><circle cx="28" cy="17" r="4"/><path d="M28 24c5 0 8 3 8 8"/></svg>
+          <span class="tx"><b>Grupo de WhatsApp</b><small>Conversa con otros jugadores de la comunidad.</small></span>
+          <span class="go">UNIRME ↗</span>
+        </a>
+        <a class="jn" id="canal" target="_blank" rel="noopener" href="#">
+          <svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17v8h6l12 7V10l-12 7z"/><path d="M29 15q4 5 0 10M33 11q7 9 0 18"/></svg>
+          <span class="tx"><b>Canal de WhatsApp</b><small>Recibe avisos de ofertas y novedades.</small></span>
+          <span class="go">SEGUIR ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">En tres pasos</p>
+      <h2>¿Cómo comprar?</h2>
+      <p class="section-desc" style="margin-bottom:14px">Realiza tu pedido siguiendo estos pasos.</p>
+      <ol class="steps">
+        <li>Selecciona el paquete o membresía que deseas.</li>
+        <li>Elige con cuál vendedor quieres comunicarte y envía tu ID de Free Fire.</li>
+        <li>Realiza el pago acordado y espera la confirmación de tu recarga.</li>
+      </ol>
+    </section>
+
+    <section class="help">
+      <b>¿Necesitas ayuda?</b>
+      <p>Estamos disponibles para responder tus preguntas.</p>
+      <a class="btn btn-primary" id="ask" href="#">Contactar por WhatsApp ↗</a>
+    </section>
+
+    <footer>
+      <strong>DIAMONDS STORE</strong>
+      Tienda independiente, sin relación oficial con Garena.
+    </footer>
+  </main>
+
+  <div class="sheet-bg" id="sheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
+      <b id="sheet-t"></b>
+      <p>Selecciona con quién quieres hablar para continuar tu pedido.</p>
+      <div id="sheet-btns"></div>
+      <button type="button" class="cancel" id="sheet-x">Cancelar</button>
+    </div>
   </div>
 
-  <h2>Cómo comprar</h2>
-  <ol class="steps">
-    <li>Elige el paquete que quieres.</li>
-    <li>Envíanos tu ID de Free Fire por WhatsApp.</li>
-    <li>Paga con saldo móvil y te avisamos cuando los diamantes estén en tu cuenta.</li>
-  </ol>
+  <script>
+    // EDITA AQUÍ: tus precios (en saldo móvil) y tu número de WhatsApp.
+    const WHATSAPP = "5351015665";
+    const PAQUETES = [
+      {d:110,  p:250},
+      {d:341,  p:760},
+      {d:572,  p:1290},
+      {d:1166, p:2400, featured:true},
+      {d:2398, p:4750},
+      {d:6160, p:12000}
+    ];
 
-  <div class="help">¿Tienes dudas? <a id="ask" href="#">Escríbenos por WhatsApp</a></div>
-  <footer>Diamonds Store · Tienda independiente, sin relación oficial con Garena.</footer>
-</main>
+    const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+    const gem = s => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14 L14 6 H26 L32 14 L20 34 Z" fill="none" stroke="#8bb5ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 14 H32 M14 6 L17 14 L20 34 L23 14 L26 6" fill="none" stroke="#8bb5ff" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+    const fmt = n => n.toLocaleString("de-DE");
+    const pedido = x => "*DIAMONDS STORE*\n\nHola Talryx, quiero hacer un pedido:\n\n*Paquete:* " + fmt(x.d) + " diamantes\n*Precio:* " + fmt(x.p) + " de saldo móvil\n\n*Mi ID de Free Fire:* \n\n¡Gracias!";
+    const duda = "*DIAMONDS STORE*\n\nHola Talryx, tengo una duda:";
+    const VENDEDORES = [
+      {n:"Talryx", num:"5351015665"},
+      {n:"Santana", num:"5363163239"}
+    ];
 
-<div class="sheet-bg" id="sheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t"><b id="sheet-t"></b><p>¿Con quién quieres hablar?</p><div id="sheet-btns"></div><button type="button" class="cancel" id="sheet-x">Cancelar</button></div></div>
-<script>
-// EDITA AQUÍ: tus precios (en saldo móvil) y tu número de WhatsApp.
-const WHATSAPP = "5351015665";
-const PAQUETES = [
-  {d:110,  p:250},
-  {d:341,  p:760},
-  {d:572,  p:1290},
-  {d:1166, p:2400},
-  {d:2398, p:4750},
-  {d:6160, p:12000}
-];
-const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
-const gem = s => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14 L14 6 H26 L32 14 L20 34 Z" fill="none" stroke="#4cc3ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 14 H32 M14 6 L17 14 L20 34 L23 14 L26 6" fill="none" stroke="#4cc3ff" stroke-width="1.1" stroke-linejoin="round"/></svg>';
-const fmt = n => n.toLocaleString("de-DE");
-const pedido = x => "*DIAMONDS STORE*\n\nHola Talryx, quiero hacer un pedido:\n\n*Paquete:* " + fmt(x.d) + " diamantes\n*Precio:* " + fmt(x.p) + " de saldo móvil\n\n*Mi ID de Free Fire:* \n\n¡Gracias!";
-const duda = "*DIAMONDS STORE*\n\nHola Talryx, tengo una duda:";
-const VENDEDORES = [
-  {n:"Talryx", num:"5351015665"},
-  {n:"Santana", num:"5363163239"}
-];
-const waTo = (v, t) => "https://wa.me/" + v.num + "?text=" + encodeURIComponent(t);
-const pedidoPara = (v, x) => "*DIAMONDS STORE*\n\nHola " + v.n + ", quiero hacer un pedido:\n\n*Paquete:* " + fmt(x.d) + " diamantes\n*Precio:* " + fmt(x.p) + " de saldo móvil\n\n*Mi ID de Free Fire:* \n\n¡Gracias!";
-const dudaPara = v => "*DIAMONDS STORE*\n\nHola " + v.n + ", tengo una duda:";
-document.getElementById("list").innerHTML = PAQUETES.map((x, i) =>
-  '<button type="button" class="pack" data-i="' + i + '" aria-label="Pedir ' + fmt(x.d) + ' diamantes por ' + fmt(x.p) + ' de saldo móvil">' +
-  '<span class="g">' + gem(36 + i * 6) + '</span><span class="amt">' + fmt(x.d) + '</span><span class="un">Diamantes</span>' +
-  '<span class="pill">' + fmt(x.p) + ' <small>saldo</small></span></button>'
-).join("");
-// EDITA AQUÍ: pega los enlaces de invitación de tu grupo y tu canal de WhatsApp.
-const GRUPO = "https://chat.whatsapp.com/LfsLNE4bqMCBAsXb9cb2rw?s=cl&p=a&iam=2";
-const CANAL = "https://whatsapp.com/channel/0029Vb8yEG230LKTkFrSFy2V";
-document.getElementById("grupo").href = GRUPO || wa("Hola Talryx, quiero unirme al grupo.");
-document.getElementById("canal").href = CANAL || wa("Hola Talryx, quiero unirme al canal.");
-document.getElementById("cartel").addEventListener("click", () => {
-  const abierto = document.getElementById("paquetes").classList.toggle("open");
-  document.getElementById("cartel").setAttribute("aria-expanded", abierto);
-  document.getElementById("cartel-txt").textContent = abierto ? "Toca para cerrar" : "Toca para ver los paquetes";
-});
-const sheet = document.getElementById("sheet");
-const cerrar = () => { sheet.hidden = true; };
-document.getElementById("list").addEventListener("click", e => {
-  const b = e.target.closest(".pack"); if (!b) return;
-  const x = PAQUETES[+b.dataset.i];
-  document.getElementById("sheet-t").textContent = "Pedir " + fmt(x.d) + " diamantes · " + fmt(x.p) + " saldo";
-  document.getElementById("sheet-btns").innerHTML = VENDEDORES.map(v => '<a target="_blank" rel="noopener" href="' + waTo(v, pedidoPara(v, x)) + '">Hablar con ' + v.n + '</a>').join("");
-  sheet.hidden = false; sheet.querySelector("a").focus();
-});
-document.getElementById("sheet-x").addEventListener("click", cerrar);
-sheet.addEventListener("click", e => { if (e.target === sheet) cerrar(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
-document.getElementById("ask").href = waTo(VENDEDORES[0], dudaPara(VENDEDORES[0]));
-if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
-</script>
+    const waTo = (v, t) => "https://wa.me/" + v.num + "?text=" + encodeURIComponent(t);
+    const pedidoPara = (v, x) => "*DIAMONDS STORE*\n\nHola " + v.n + ", quiero hacer un pedido:\n\n*Paquete:* " + fmt(x.d) + " diamantes\n*Precio:* " + fmt(x.p) + " de saldo móvil\n\n*Mi ID de Free Fire:* \n\n¡Gracias!";
+    const dudaPara = v => "*DIAMONDS STORE*\n\nHola " + v.n + ", tengo una duda:";
+
+    document.getElementById("list").innerHTML = PAQUETES.map((x, i) =>
+      '<button type="button" class="pack' + (x.featured ? ' featured' : '') + '" data-i="' + i + '" aria-label="Pedir ' + fmt(x.d) + ' diamantes por ' + fmt(x.p) + ' de saldo móvil">' +
+      (x.featured ? '<span class="featured-label">DESTACADO</span>' : '') +
+      '<span class="g">' + gem(38 + i * 3) + '</span><span class="amt">' + fmt(x.d) + '</span><span class="un">Diamantes</span>' +
+      '<span class="pill">' + fmt(x.p) + ' <small>saldo</small></span></button>'
+    ).join("");
+
+    // EDITA AQUÍ: pega los enlaces de invitación de tu grupo y tu canal de WhatsApp.
+    const GRUPO = "https://chat.whatsapp.com/LfsLNE4bqMCBAsXb9cb2rw?s=cl&p=a&iam=2";
+    const CANAL = "https://whatsapp.com/channel/0029Vb8yEG230LKTkFrSFy2V";
+    document.getElementById("grupo").href = GRUPO || wa("Hola Talryx, quiero unirme al grupo.");
+    document.getElementById("canal").href = CANAL || wa("Hola Talryx, quiero unirme al canal.");
+
+    const offersToggle = document.getElementById("offers-toggle");
+    const offersContent = document.getElementById("offers-content");
+    offersToggle.addEventListener("click", () => {
+      const opening = offersToggle.getAttribute("aria-expanded") !== "true";
+      offersToggle.setAttribute("aria-expanded", String(opening));
+      offersContent.hidden = !opening;
+      offersToggle.innerHTML = opening
+        ? 'Ocultar ofertas <span aria-hidden="true">✦</span>'
+        : 'Ver ofertas <span aria-hidden="true">✦</span>';
+      if (opening) {
+        offersContent.classList.remove("is-opening");
+        void offersContent.offsetWidth;
+        offersContent.classList.add("is-opening");
+        window.setTimeout(() => {
+          offersContent.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+      }
+    });
+
+    const sheet = document.getElementById("sheet");
+    const cerrar = () => { sheet.hidden = true; };
+    const abrirPedido = (titulo, enlaces) => {
+      document.getElementById("sheet-t").textContent = titulo;
+      document.getElementById("sheet-btns").innerHTML = enlaces;
+      sheet.hidden = false;
+      const firstLink = sheet.querySelector("#sheet-btns a");
+      if (firstLink) firstLink.focus();
+    };
+
+    document.getElementById("list").addEventListener("click", e => {
+      const b = e.target.closest(".pack");
+      if (!b) return;
+      const x = PAQUETES[Number(b.dataset.i)];
+      abrirPedido(
+        "Pedir " + fmt(x.d) + " diamantes · " + fmt(x.p) + " saldo",
+        VENDEDORES.map(v => '<a target="_blank" rel="noopener" href="' + waTo(v, pedidoPara(v, x)) + '">Hablar con ' + v.n + '</a>').join("")
+      );
+    });
+
+    // EDITA AQUÍ: nombre, duración y precio de tus membresías.
+    const MEMBRESIAS = [
+      {n:"Membresía semanal", d:"7 días",  p:560},
+      {n:"Membresía mensual", d:"30 días", p:2500}
+    ];
+    const ICONO_MEM = '<svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="28" height="25" rx="3"/><path d="M6 17h28M13 5v7M27 5v7"/><path d="M20 20.5l1.8 3.6 4 .6-2.9 2.8.7 4L20 30.4l-3.6 1.9.7-4-2.9-2.8 4-.6z"/></svg>';
+    const pedidoMem = (v, m) => "*DIAMONDS STORE*\n\nHola " + v.n + ", quiero hacer un pedido:\n\n*Producto:* " + m.n + " (" + m.d + ")\n*Precio:* " + fmt(m.p) + " de saldo móvil\n\n*Mi ID de Free Fire:* \n\n¡Gracias!";
+
+    document.getElementById("mems").innerHTML = MEMBRESIAS.map((m, i) =>
+      '<button type="button" class="mem" data-m="' + i + '" aria-label="Pedir ' + m.n + ' por ' + fmt(m.p) + ' de saldo móvil">' +
+      ICONO_MEM + '<span class="mt"><b>' + m.n + '</b><small>' + m.d + '</small></span>' +
+      '<span class="pill">' + fmt(m.p) + ' <small>saldo</small></span></button>'
+    ).join("");
+
+    document.getElementById("mems").addEventListener("click", e => {
+      const b = e.target.closest(".mem");
+      if (!b) return;
+      const m = MEMBRESIAS[Number(b.dataset.m)];
+      abrirPedido(
+        "Pedir " + m.n + " · " + fmt(m.p) + " saldo",
+        VENDEDORES.map(v => '<a target="_blank" rel="noopener" href="' + waTo(v, pedidoMem(v, m)) + '">Hablar con ' + v.n + '</a>').join("")
+      );
+    });
+
+    document.getElementById("ask").href = waTo(VENDEDORES[0], dudaPara(VENDEDORES[0]));
+    document.getElementById("sheet-x").addEventListener("click", cerrar);
+    sheet.addEventListener("click", e => { if (e.target === sheet) cerrar(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) cerrar(); });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+  </script>
 </body>
 </html>
