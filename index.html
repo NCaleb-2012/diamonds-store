@@ -85,6 +85,18 @@ button.pack{border:0;font-family:inherit;text-align:left;cursor:pointer;width:10
 .sheet a{display:block;text-align:center;margin-top:10px;padding:14px;border-radius:10px;background:linear-gradient(#2f8cff,#1b5fe0);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(47,140,255,.35)}
 .sheet a:focus-visible,.sheet .cancel:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .sheet .cancel{margin-top:12px;width:100%;background:none;border:0;color:#9db6cc;font:inherit;padding:10px;cursor:pointer}
+.mh{font-size:1rem;font-weight:600;margin:26px 0 12px}
+.mlist{display:grid;gap:12px}
+.mem{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:0;cursor:pointer;text-align:left;font-family:inherit;color:#eaf6ff;background:radial-gradient(130% 160% at 0% 0%,#15498a 0%,#0a2447 55%,#07182b 100%);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%);transition:transform .12s}
+.mem:active{transform:scale(.98)}
+.mem:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.mem svg{flex:none;filter:drop-shadow(0 0 8px #4cc3ff)}
+.mem .mt{flex:1;display:flex;flex-direction:column;min-width:0}
+.mem b{color:#fff;font-size:1rem}
+.mem small{color:#9db6cc;font-size:.82rem}
+.mem .pill{flex:none;font-weight:600;color:#fff;padding:8px 12px;border-radius:10px;background:linear-gradient(#2f8cff,#1b5fe0);box-shadow:0 4px 14px rgba(47,140,255,.35)}
+.mem .pill small{color:#fff;opacity:.9;font-size:.75rem}
+@media (prefers-reduced-motion:reduce){.mem{transition:none}}
 footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
 @media (prefers-reduced-motion:reduce){.pack{transition:none}}
 </style>
@@ -111,6 +123,8 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
   <div class="reveal" id="paquetes"><div>
     <p class="sub">Toca el paquete que quieras y se abre WhatsApp con tu pedido listo. Precios en saldo móvil.</p>
     <div class="grid" id="list"></div>
+    <h3 class="mh">Membresías</h3>
+    <div class="mlist" id="mems"></div>
   </div></div>
 
   <h2>Únete a la comunidad</h2>
@@ -190,6 +204,25 @@ document.getElementById("list").addEventListener("click", e => {
 document.getElementById("sheet-x").addEventListener("click", cerrar);
 sheet.addEventListener("click", e => { if (e.target === sheet) cerrar(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
+// EDITA AQUÍ: nombre, duración y precio de tus membresías.
+const MEMBRESIAS = [
+  {n:"Membresía semanal", d:"7 días",  p:560},
+  {n:"Membresía mensual", d:"30 días", p:2500}
+];
+const ICONO_MEM = '<svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#4cc3ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="28" height="25" rx="3"/><path d="M6 17h28M13 5v7M27 5v7"/><path d="M20 20.5l1.8 3.6 4 .6-2.9 2.8.7 4L20 30.4l-3.6 1.9.7-4-2.9-2.8 4-.6z"/></svg>';
+const pedidoMem = (v, m) => "*DIAMONDS STORE*\n\nHola " + v.n + ", quiero hacer un pedido:\n\n*Producto:* " + m.n + " (" + m.d + ")\n*Precio:* " + fmt(m.p) + " de saldo móvil\n\n*Mi ID de Free Fire:* \n\n¡Gracias!";
+document.getElementById("mems").innerHTML = MEMBRESIAS.map((m, i) =>
+  '<button type="button" class="mem" data-m="' + i + '" aria-label="Pedir ' + m.n + ' por ' + fmt(m.p) + ' de saldo móvil">' +
+  ICONO_MEM + '<span class="mt"><b>' + m.n + '</b><small>' + m.d + '</small></span>' +
+  '<span class="pill">' + fmt(m.p) + ' <small>saldo</small></span></button>'
+).join("");
+document.getElementById("mems").addEventListener("click", e => {
+  const b = e.target.closest(".mem"); if (!b) return;
+  const m = MEMBRESIAS[+b.dataset.m];
+  document.getElementById("sheet-t").textContent = "Pedir " + m.n + " · " + fmt(m.p) + " saldo";
+  document.getElementById("sheet-btns").innerHTML = VENDEDORES.map(v => '<a target="_blank" rel="noopener" href="' + waTo(v, pedidoMem(v, m)) + '">Hablar con ' + v.n + '</a>').join("");
+  sheet.hidden = false; sheet.querySelector("a").focus();
+});
 document.getElementById("ask").href = waTo(VENDEDORES[0], dudaPara(VENDEDORES[0]));
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 </script>
